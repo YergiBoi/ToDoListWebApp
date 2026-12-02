@@ -11,7 +11,7 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
             <div class="form-group">
@@ -33,6 +33,18 @@
                 <label asp-for="Status" class="control-label"></label>
                 <select asp-for="Status" class="form-control" asp-items="Html.GetEnumSelectList<ToDoListWebApp.Models.Enums.ItemStatus>()"></select>
                 <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FileUpload" class="control-label"></label>
+                @if (!string.IsNullOrEmpty(Model.FilePath))
+                {
+                    <div class="mb-2">
+                        <span class="text-muted">Current file: </span>
+                        <a href="@Url.Content(Model.FilePath)" target="_blank">View Attachment</a>
+                    </div>
+                }
+                <input asp-for="FileUpload" type="file" class="form-control" />
+                <span asp-validation-for="FileUpload" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />

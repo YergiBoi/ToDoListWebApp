@@ -23,6 +23,19 @@
 
         <dt class="col-sm-3">Status</dt>
         <dd class="col-sm-9">@Model.Status</dd>
+        <dt class="col-sm-3">Attachment</dt>
+        <dd class="col-sm-9">
+            @if (!string.IsNullOrEmpty(Model.FilePath))
+            {
+                <a href="@Url.Content(Model.FilePath)" class="btn btn-outline-primary btn-sm" download>
+                    Download File
+                </a>
+            }
+            else
+            {
+                <span class="text-muted">No file attached.</span>
+            }
+        </dd>
     </dl>
 </div>
 <div>

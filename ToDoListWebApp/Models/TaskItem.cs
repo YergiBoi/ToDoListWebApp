@@ -20,4 +20,6 @@ public class TaskItem
     public ItemStatus Status { get; set; } = ItemStatus.Pending;
 
     public bool IsDelete { get; set; }
+
+    public string? FilePath { get; set; }
 }

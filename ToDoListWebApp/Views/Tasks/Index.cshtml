@@ -1,9 +1,6 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-@using ToDoListWebApp.Models.Enums
-@model IEnumerable<ToDoListWebApp.Models.TaskItem>
-*@
-@{
+﻿@using ToDoListWebApp.Models.Enums
+@model IEnumerable<ToDoListWebApp.ViewModels.TaskViewModel>
+@using System.Linq
     ViewData["Title"] = "My Tasks";
 }
 <div class="row mb-4">
@@ -42,8 +39,9 @@
 <p>
     <a asp-action="Create" class="btn btn-primary">Create New Task</a>
 </p>
-
-<table class="table">
+@if (Model.Any())
+{
+    <table class="table">
     <thead>
         <tr>
             <th>Title</th>
@@ -77,6 +75,11 @@
                 <td>@item.Status</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                    @if (!string.IsNullOrEmpty(item.FilePath))
+                    {
+                        <a href="@Url.Content(item.FilePath)" class="btn btn-outline-secondary btn-sm" download>File</a>
+                    }
+
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Details</a>
 
                     <form asp-action="ToggleStatus" asp-route-id="@item.Id" method="post" style="display:inline;">
@@ -91,3 +94,8 @@
         }
     </tbody>
 </table>
+}
+else
+{
+    <div class="alert alert-info">No tasks found. Create a new task to get started.</div>
+}
